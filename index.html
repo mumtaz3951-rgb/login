@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Modern Web App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at top, #4f7bff 0%, #1f2e8a 55%, #0f172a 100%);
+            color: #f8fafc;
+        }
+
+        .login-container {
+            width: min(430px, calc(100% - 32px));
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(18px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.25);
+        }
+
+        .hero {
+            padding: 32px 30px 24px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+        }
+
+        .hero h1 {
+            font-size: 1.95rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-size: 0.96rem;
+            color: #dbeafe;
+            line-height: 1.7;
+            max-width: 90%;
+        }
+
+        .form-panel {
+            padding: 28px 30px 32px;
+        }
+
+        .field-group {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 0.92rem;
+            color: #d1d5db;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            font-size: 0.96rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #93c5fd;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: #d1d5db;
+        }
+
+        .remember input {
+            width: auto;
+            accent-color: #60a5fa;
+            transform: scale(1.05);
+        }
+
+        .forgot-link,
+        .signup-link {
+            font-size: 0.92rem;
+            color: #bfdbfe;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover,
+        .signup-link:hover {
+            color: #ffffff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 32px rgba(59, 130, 246, 0.25);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 24px 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .social-buttons {
+            display: grid;
+            gap: 12px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #eff6ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-container" aria-label="Login panel">
+        <section class="hero">
+            <h1>Welcome back</h1>
+            <p>Sign in to your account to continue managing projects, reviewing insights, and collaborating with your team.</p>
+        </section>
+
+        <section class="form-panel">
+            <form>
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" placeholder="you@example.com" required />
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="••••••••" required />
+                </div>
+
+                <div class="actions">
+                    <label class="remember">
+                        <input type="checkbox" /> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button class="submit-btn" type="submit">Sign In</button>
+            </form>
+
+            <div class="divider">Or continue with</div>
+
+            <div class="social-buttons">
+                <a href="#" class="social-btn">Continue with Google</a>
+                <a href="#" class="social-btn">Continue with Microsoft</a>
+            </div>
+
+            <p class="footer-note">
+                New here? <a href="#" class="signup-link">Create an account</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
